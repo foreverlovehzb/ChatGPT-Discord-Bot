@@ -88,6 +88,27 @@ ChatGPT 串接到 Discord 上面，使得團隊在協作、溝通、效率上都
 | `/chat` | 在輸入框直接輸入 `/chat` 會後綴 `message` 直接輸入文字，即可調用 ChatGPT 模型。|
 | `/reset` | ChatGPT 會記住前十次的問答紀錄，調用此指令則會清除。|
 | `/imagine` | 在輸入框輸入 `/imagine` 會後綴 `prompt` 直接輸入文字，會調用 DALL·E 2 模型，即可生成圖像。|
+| `/repo_login` | 登入遠端程式碼系統。參數：`server_url`、`auth_type(token/basic)`、`secret`、`username(可選)`。|
+| `/repo_clone` | 克隆單一工程到本地。參數：`repo_url`、`target_dir(可選)`。|
+| `/repo_clone_all` | 批量克隆目前帳號可訪問的所有工程。參數：`target_dir(可選)`。|
+| `/repo_logout` | 清除目前使用者的登入會話。|
+
+### 代碼克隆技能（可重複使用）
+本專案新增了可持久會話的克隆技能，流程為：
+
+1. 先登入（只需一次）：
+   - `/repo_login server_url:https://git.example.com auth_type:token secret:YOUR_TOKEN`
+   - 若使用 basic：
+     `/repo_login server_url:https://git.example.com auth_type:basic secret:YOUR_PASSWORD username:YOUR_USERNAME`
+2. 克隆單一工程：
+   - `/repo_clone repo_url:https://git.example.com/group/project.git`
+3. 一鍵克隆全部工程：
+   - `/repo_clone_all`
+4. 登出清除會話：
+   - `/repo_logout`
+
+可透過環境變數設定預設下載位置：
+- `REPO_CLONE_DEFAULT_DIR`（預設為 `./cloned_projects`）
 
 
 ## 支持我們

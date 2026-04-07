@@ -86,6 +86,28 @@ By importing the ChatGPT bot into every channel on Discord, simply enter `/chat`
 | `/chat` |  Type `/chat` in the input box followed by `message` to call the ChatGPT model and generate text.|
 | `/reset` | ChatGPT remembers the last ten questions and answers. Calling this command will clear the history.|
 | `/imagine` | Type `/imagine` in the input box followed by `prompt` to call the DALL·E 2 model and generate an image.|
+| `/repo_login` | Login to your code system first (GitLab API), then reuse this session for clone actions.|
+| `/repo_clone` | Clone one repository to local path (or pull if the local repo already exists).|
+| `/repo_clone_all` | Clone all repositories accessible to the logged-in account.|
+| `/repo_logout` | Remove saved login session for the clone skill.|
+
+## Repo Clone Skill (Login Required)
+This project now includes a reusable repository clone skill:
+
+1. Login once:
+   - `/repo_login server_url:<https://your-gitlab-domain> auth_type:<token|basic> secret:<token_or_password> username:<optional>`
+   - For `auth_type=basic`, `username` is required.
+2. Clone a single repository:
+   - `/repo_clone repo_url:<https://your-gitlab-domain/group/project.git> target_dir:<optional_local_path>`
+3. Clone all repositories available to your account:
+   - `/repo_clone_all target_dir:<optional_local_path>`
+4. Logout:
+   - `/repo_logout`
+
+Notes:
+- This skill currently targets GitLab-compatible API (`/api/v4`).
+- Default clone directory is controlled by environment variable: `REPO_CLONE_DEFAULT_DIR` (default: `./cloned_projects`).
+- Clone outputs are sent as ephemeral responses to reduce secret exposure.
 
 ## Support Us
 Like this free project? Please consider [supporting us](https://www.buymeacoffee.com/explainthis) to keep it running.

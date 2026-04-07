@@ -74,6 +74,10 @@ web_modules/
 .env
 .env.test
 
+# Python cache
+__pycache__/
+*.py[cod]
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 .parcel-cache
